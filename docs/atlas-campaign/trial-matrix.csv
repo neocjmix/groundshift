@@ -1,0 +1,90 @@
+cell_id,phase,paired_set,arm,input,variant,availability,comparator_hint,budget_track
+X00-01,X00,env,DIAG,inventory,환경 및 source receipts,core_if_available,,audit
+X01-01,X01,toy,DIAG,synthetic,synthetic oracle/shape/rotation/leakage,core_if_available,,audit
+X01-02,X01,blender_first,DIAG,SYN,headless blend glb reopen move render,core_if_available,X01-01,harness
+X01-03,X01,blender_first,B,M,blind real RGB to editable mesh and own camera track,if_allowed_real_clip_and_blind_agent,X01-02,early_feasibility
+X02-01,X02,seine_fov,A0,P,native still,core_if_available,,equal_compute
+X02-02,X02,seine_fov,A0,PM,fixed yaw crop from same P,core_if_available,X02-01,equal_compute
+X02-03,X02,seine_geometry,A1,P,calibrated DAV2,core_if_available,X02-01,equal_compute
+X02-04,X02,seine_geometry,E0,P,facade/opening or rail template,core_if_available,X02-03,equal_compute
+X02-05,X02,seine_appearance,D1,P,"warm 006 appearance, exposed labels",core_if_available,,warm_diagnostic
+X02-06,X02,seine_ego,D1,P,incumbent band; train-only small GS,core_if_available,,equal_compute
+X02-07,X02,seine_ego,D1,P,post-hoc removal on exact X02-06 splats,if_editable_splats,X02-06,paired_artifact
+X02-08,X02,seine_ego,D1,P,ego mask before anchors/seeds/loss; baseline poses,if_raw_train_views,X02-06,equal_compute
+X02-09,X02,seine_ego,D1,P,ego mask before SfM; same downstream as X02-08,if_pose_or_track_contamination,X02-08,equal_compute
+X02-10,X02,ikseon_local,DIAG,IKSEON_LOCAL,input receipt / actual center and epoch / no export,local_only,,audit
+X02-11,X02,ikseon_local,K0,IKSEON_LOCAL,single alley fixed-rig sparse seed to Brush,if_local_rights_and_erp,X02-10,local_only
+X02-12,X02,ikseon_local,K1,IKSEON_LOCAL,calibrated DAV2 seed identical split/steps,if_k0_and_local_depth,X02-11,local_only
+X03-01,X03,external_scan,A0,GT,visibility-scored sparse/stereo,core_if_available,,equal_compute
+X03-02,X03,external_scan,A1,GT,"calibrated depth, fixed controls",core_if_available,X03-01,equal_compute
+X03-03,X03,external_scan,E0,GT,measured surface and editable instance,if_labels,X03-01,equal_compute
+X04-01,X04,one_video,A0,RP,t0 fixed ERP set,core_if_available,,equal_compute
+X04-02,X04,one_video,A0,RM,t0 limited FOV,core_if_available,X04-01,equal_compute
+X04-03,X04,one_video,A0,V,t0 same bytes and same matching as RP,core_if_available,X04-01,equal_compute
+X04-04,X04,one_video,A0,V,t1 dense candidates temporal matching off,core_if_available,X04-03,equal_compute
+X04-05,X04,one_video,A0,V,t1 same candidates temporal matching on,core_if_available,X04-04,equal_compute
+X05-01,X05,native_formats,A0,M,native paired route; cold/train-only if D1,core_if_available,,capture_and_compute_separate
+X05-02,X05,native_formats,A0,P,native paired route; cold/train-only if D1,core_if_available,X05-01,capture_and_compute_separate
+X05-03,X05,native_formats,A0,V,native paired route; cold/train-only if D1,core_if_available,X05-01,capture_and_compute_separate
+X05-04,X05,native_formats,E0,M,native paired route; cold/train-only if D1,core_if_available,,capture_and_compute_separate
+X05-05,X05,native_formats,E0,P,native paired route; cold/train-only if D1,core_if_available,X05-04,capture_and_compute_separate
+X05-06,X05,native_formats,E0,V,native paired route; cold/train-only if D1,core_if_available,X05-04,capture_and_compute_separate
+X05-07,X05,native_formats,D1,M,native paired route; cold/train-only if D1,core_if_available,,capture_and_compute_separate
+X05-08,X05,native_formats,D1,P,native paired route; cold/train-only if D1,core_if_available,X05-07,capture_and_compute_separate
+X05-09,X05,native_formats,D1,V,native paired route; cold/train-only if D1,core_if_available,X05-07,capture_and_compute_separate
+X05-10,X05,phone_sweep,D1,M,ordinary unguided walk or one translated sweep,if_native_phone_walk,,capture_and_compute_separate
+X05-11,X05,phone_sweep,D1,M,two wide sweeps with translated centers on same route,if_translated_pair,X05-10,capture_and_compute_separate
+X05-12,X05,phone_sweep,A0,M,same-center left/right rotation negative against translated A0 views,if_pure_rotation,X05-01,pose_diagnostic
+X05-13,X05,phone_sweep,D1,M_P_V,pixel-matched near and far ROIs across real formats,if_native_paired,X05-11,angular_pixel_and_capture_budget
+X06-01,X06,methods,A0,LOCKED_SINGLE,native baseline,core_if_available,,equal_compute
+X06-02,X06,methods,A1,LOCKED_SINGLE,shared pose and enhanced depth,core_if_available,X06-01,equal_compute
+X06-03,X06,methods,A2,LOCKED_SINGLE,dedicated depth challenger,if_model,X06-02,equal_compute
+X06-04,X06,methods,B,LOCKED_SINGLE,RGB only artist blockout,if_blind_model,,equal_compute
+X06-05,X06,methods,E0,LOCKED_SINGLE,frozen template and same observations,core_if_available,X06-02,equal_compute
+X06-06,X06,methods,C,LOCKED_SINGLE,evidence-constrained planning,if_blind_model,X06-05,equal_compute
+X06-07,X06,methods,E1,LOCKED_SINGLE,exception agent on E0,if_blind_model,X06-05,equal_compute
+X06-08,X06,methods,D1,LOCKED_SINGLE,appearance plus observed geometry,if_gs,,equal_compute
+X06-09,X06,methods,D0,LOCKED_SINGLE,GS first depth to mesh,if_gs,X06-08,equal_compute
+X07-01,X07,fusion,FINALISTS,LOCKED_SINGLE,dev-selected best single candidate,core_if_available,,equal_compute
+X07-02,X07,fusion,F0,LOCKED_SINGLE,naive equal depth weights,core_if_available,X07-01,equal_compute
+X07-03,X07,fusion,F1,LOCKED_SINGLE,late selection,core_if_available,X07-01,equal_compute
+X07-04,X07,fusion,F2,LOCKED_SINGLE,joint intermediate fit and late selection,core_if_available,X07-01,equal_compute
+X07-05,X07,fusion,F3,LOCKED_SINGLE,on-demand difficult ROI,core_if_available,X07-01,equal_compute
+X08-01,X08,zero_step,GR,LOCKED_SINGLE,fixed rule on ROI; 64/256 and native count,core_if_available,,equal_splats_then_native
+X08-02,X08,zero_step,GL,LOCKED_SINGLE,RGB literal 0 step,if_blind_model,X08-01,equal_splats_then_native
+X08-03,X08,zero_step,GP,LOCKED_SINGLE,RGB program 0 step,if_blind_model,X08-02,equal_splats_then_native
+X08-04,X08,zero_step,GP,LOCKED_SINGLE,posed pair program 0 step,if_blind_model,X08-03,posed_pair
+X08-05,X08,zero_step,GV,LOCKED_SINGLE,feedforward posed pair,if_model,X08-04,posed_pair
+X08-06,X08,brush_seed,GS,LOCKED_SINGLE,incumbent XYZRGB; 0/500/2000/optional8000,core_if_available,,same_steps_and_wall
+X08-07,X08,brush_seed,GS,LOCKED_SINGLE,"rule XYZRGB, count equal",core_if_available,X08-06,same_steps_and_wall
+X08-08,X08,brush_seed,GS,LOCKED_SINGLE,"VLM XYZRGB, count equal",if_blind_model,X08-06,same_steps_and_wall
+X08-09,X08,full_warm,GW,LOCKED_SINGLE,full attribute warm start,if_full_import,X08-06,same_steps_and_wall
+X09-01,X09,native_mix,FINALISTS,M,cross candidates and leave-one-input-out using same case/epoch,if_parents,,capture_and_compute_separate
+X09-02,X09,native_mix,FINALISTS,P,cross candidates and leave-one-input-out using same case/epoch,if_parents,,capture_and_compute_separate
+X09-03,X09,native_mix,FINALISTS,V,cross candidates and leave-one-input-out using same case/epoch,if_parents,,capture_and_compute_separate
+X09-04,X09,native_mix,FINALISTS,MP,cross candidates and leave-one-input-out using same case/epoch,if_parents,,capture_and_compute_separate
+X09-05,X09,native_mix,FINALISTS,MV,cross candidates and leave-one-input-out using same case/epoch,if_parents,,capture_and_compute_separate
+X09-06,X09,native_mix,FINALISTS,PV,cross candidates and leave-one-input-out using same case/epoch,if_parents,,capture_and_compute_separate
+X09-07,X09,native_mix,FINALISTS,MPV,cross candidates and leave-one-input-out using same case/epoch,if_parents,,capture_and_compute_separate
+X09-08,X09,rescue,FINALISTS,RESCUE_INPUT,different method family + pruned input,if_additional_feasible,,equal_compute
+X09-09,X09,day_night,FINALISTS,DAY_NIGHT,direct registration; pooled appearance baseline,if_two_sessions,,paired_session_budget
+X09-10,X09,day_night,FINALISTS,DAY_NIGHT,same poses; shared structure and separate appearance,if_two_sessions,X09-09,paired_session_budget
+X09-11,X09,day_night,FINALISTS,DAY_TWILIGHT_NIGHT,add real bridge; fixed day/night evaluation,if_twilight_bridge,X09-10,paired_session_budget
+X09-12,X09,six_months,FINALISTS,EPOCH_AB,independent maps and naive pooled baseline,if_dated_sessions,,paired_session_budget
+X09-13,X09,six_months,FINALISTS,EPOCH_AB,static anchors plus versioned changed objects,if_dated_sessions,X09-12,paired_session_budget
+X09-14,X09,far_near,FINALISTS,FAR_NEAR,direct shared face; camera or submap pose,if_compatible_overlap,,paired_session_budget
+X09-15,X09,far_near,FINALISTS,FAR_MID_NEAR,real intermediate captures; ownership and seams,if_bridge,X09-14,paired_session_budget
+X09-16,X09,far_near,FINALISTS,FAR_NEAR_GEO,geodetic placement only with independent controls,if_geo_anchors,X09-14,paired_session_budget
+X09-17,X09,multi_negative,FINALISTS,UNRELATED,different building or no overlap; reject visual association,if_negative_control,,paired_session_budget
+X09-18,X09,shared_world,FINALISTS,FAR_AB,unfiltered overlapping A/B far landmark,if_existing_independent_pair,,atlas_margin
+X09-19,X09,shared_world,FINALISTS,FAR_AB,independent regional scenes with crossfade/gap,if_local_viewers,X09-18,atlas_margin
+X09-20,X09,shared_world,FINALISTS,AB_MAP,A and B separately localize to a common third sparse map,if_independent_shared_map,X09-18,atlas_margin
+X09-21,X09,shared_world,FINALISTS,AB_COARSE,A and B separately localize to rough GIS/mesh,if_permitted_coarse_reference,X09-20,atlas_margin
+X09-22,X09,shared_world,FINALISTS,AB_RAW_C,"raw joint refinement and owner/appearance LOD, optional close C",if_supported_registered_overlap,X09-18,atlas_margin
+X09-23,X09,shared_world,FINALISTS,BAD_MAP,"false/weak anchor, repeated landmark and scale negative",if_synthetic_or_real_negative,X09-21,atlas_margin
+X10-01,X10,route_50_100m,D1,AVAILABLE_ROUTE,existing path,core_if_available,,stratified_cold_warm
+X10-02,X10,route_50_100m,FINALISTS,AVAILABLE_ROUTE,locked winners per product with incumbent; X11 warm reuse only when exposed,if_prior_gate,X10-01,stratified_cold_warm
+X11-01,X11,snapshot006,D1,AVAILABLE_ROUTE,existing path,core_if_available,,stratified_cold_warm
+X11-02,X11,snapshot006,FINALISTS,AVAILABLE_ROUTE,locked winners per product with incumbent; X11 warm reuse only when exposed,if_prior_gate,X11-01,stratified_cold_warm
+X12-01,X12,close,REPORT,inventory,per-product decision and ledger,core_if_available,,audit
+X12-02,X12,source_boundary,REPORT,inventory,blocked transitive private training source; independent own capture succeeds,core_if_available,X12-01,audit

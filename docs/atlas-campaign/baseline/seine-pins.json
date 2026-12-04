@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "commit": "c8199d02ab29037a37b3a63bb2cfdc4bb5d26dca",
+  "sourceRecord": "docs/evidence/tourist-source.json",
+  "publicBase": "https://groundshift-viewer-production.up.railway.app/experiments/tourist-streaming/",
+  "metadata": {
+    "summary.json": {
+      "bytes": 7389,
+      "sha256": "4066f8c58794682a0f50d0e9684883b0b953aff3cfdd66df38a8d6dc14424a65"
+    },
+    "route.json": {
+      "bytes": 785747,
+      "sha256": "481a204ead7d2d3b665b1a5c560ec1cf00c3d46bce3d340f493dd54f882a7875"
+    },
+    "acquisition.json": {
+      "bytes": 7944,
+      "sha256": "251a9d53333f3eba2a9be4f4256b3b846a98bfeec44235eef6175afd4262e477"
+    }
+  },
+  "sourceManifestSha256": "ffc8d549ffb5c11869c29fc5da889f55131d4a794fc1d7a5b827e0cbe6732aa3",
+  "initialRankRange": [
+    988,
+    1011
+  ],
+  "initialOriginalFiles": 24,
+  "initialBytesHistorical": 202545787,
+  "observedFullAtSnapshot006": {
+    "range": [
+      988,
+      1091
+    ],
+    "uniquePanos": 104,
+    "windows": 6,
+    "gpsLengthM": 255.782957
+  },
+  "note": "과거 체크섬, 현재 URL 응답 및 원본 JPEG 보관 여부는 실행 환경에서 확인. 게시 JSON 자체 SHA와 그 안 원본 JPEG의 SHA를 구분."
+}

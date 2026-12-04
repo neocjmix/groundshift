@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "campaignVersion": "2026-12-04.5",
+  "verifiedThrough": "2026-12-04",
+  "referenceCommit": "c8199d02ab29037a37b3a63bb2cfdc4bb5d26dca",
+  "sourceClasses": {
+    "ALL": "inventory/report",
+    "SYN": "합성 검증 전용",
+    "SEINE": "센강 ERP 및 동결된 기존 자료",
+    "GT": "별도 geometry reference",
+    "ERPVIDEO": "평면 reframe 이전의 이동 360 원본",
+    "FIELD": "실제 동일 루트의 native 촬영",
+    "REAL": "가용한 실제 입력 중 조건 충족 사례",
+    "IKSEON_LOCAL": "익선동 네이버 거리뷰, 사용 근거를 기록한 로컬 전용 입력",
+    "MAP": "독립 공통 SfM/지리기준/거친 mesh, 권리와 epoch 기록"
+  },
+  "profiles": {
+    "M": "일반화각 단안 영상",
+    "P": "여러 위치의 native 단안 360 사진",
+    "V": "native 연속 단안 360 영상",
+    "MP": "실제 M+P",
+    "MV": "실제 M+V",
+    "PV": "실제 P+V",
+    "MPV": "실제 M+P+V",
+    "RM": "V에서 유도한 고정 FOV, native M과 별도",
+    "RP": "V에서 고른 ERP 프레임, native P와 별도",
+    "PM": "P에서 유도한 고정 FOV, 영상으로 취급하지 않음"
+  },
+  "products": {
+    "appearance": "외관·실사 GS",
+    "editable": "편집 가능한 저폴리/객체 blockout",
+    "collision": "metric collider",
+    "hybrid": "카메라 정합 GS+편집 proxy/VFX"
+  },
+  "arm": {
+    "DIAG": "입력·좌표·분모 검사",
+    "A0": "SfM/기하검사 stereo → TSDF",
+    "A1": "A0 + train anchor로 보정한 DAV2",
+    "A2": "동일 융합에 DA3-Small 또는 동결한 전용 모델 한 종",
+    "B": "train RGB만 → 범용 agent/Blender",
+    "C": "A1과 같은 관측 → agent 계획 + 수치 fit",
+    "D0": "train-only GS depth/alpha → 지지 있는 표면",
+    "D1": "기존 GS 외관 + A1 관측 구조. cold에서는 train-only GS",
+    "E0": "결정론적 class template + 수치 fit",
+    "E1": "E0와 같은 입력·예산에서 예외만 LLM",
+    "F0": "동등 마스크 후 동일 가중 TSDF",
+    "F1": "객체/patch별 최종 후보 선택",
+    "F2": "관측 공동 fit + 충돌 시 선택/보류",
+    "F3": "기본 경로 후 예외 ROI만 추가",
+    "GL": "RGB → VLM literal Gaussian, 0 step",
+    "GP": "RGB → VLM 절차 splat, 0 step. 조건부 변형은 별도",
+    "GV": "posed RGB → 전용 feed-forward splat",
+    "GR": "고정 절차 splat, agent 없음",
+    "GS": "동일 Brush에서 기존/규칙/VLM XYZ+RGB seed 비교",
+    "GW": "전체 Gaussian 속성 warm start, 호환 확인 시",
+    "FINALISTS": "dev에서 동결한 제품별 후보 및 기존 기준선",
+    "REPORT": "측정 증거를 검토해 결정",
+    "K0": "익선동 fixed-rig sparse→Brush 외관·기하 초기값",
+    "K1": "동일 K0에 보정된 DAV2 seed 추가"
+  },
+  "phases": [
+    {
+      "id": "X00",
+      "title": "인계 검증·실행 환경·데이터 인벤토리",
+      "requiresPass": [],
+      "afterTerminal": [],
+      "sources": [
+        "ALL"
+      ],
+      "arms": [
+        "DIAG"
+      ],
+      "localHours": 0.5
+    },
+    {
+      "id": "X01",
+      "title": "합성 검증, DCC 왕복, 첫 실제 RGB→Blender blockout",
+      "requiresPass": [
+        "X00"
+      ],
+      "afterTerminal": [],
+      "sources": [
+        "SYN",
+        "REAL"
+      ],
+      "arms": [
+        "DIAG",
+        "B"
+      ],
+      "localHours": 1
+    },
+    {
+      "id": "X02",
+      "title": "센강 차량 잔상·구조물 및 독립 익선동 로컬 파일럿",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [],
+      "sources": [
+        "SEINE",
+        "IKSEON_LOCAL"
+      ],
+      "arms": [
+        "A0",
+        "A1",
+        "D1",
+        "E0",
+        "DIAG",
+        "K0",
+        "K1"
+      ],
+      "localHours": 3
+    },
+    {
+      "id": "X03",
+      "title": "공개 측량 GT에서 계측기 검증",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [],
+      "sources": [
+        "GT"
+      ],
+      "arms": [
+        "A0",
+        "A1",
+        "E0"
+      ],
+      "localHours": 2
+    },
+    {
+      "id": "X04",
+      "title": "동일 연속 360 소스의 화각·밀도·시간 효과",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [],
+      "sources": [
+        "ERPVIDEO"
+      ],
+      "arms": [
+        "A0",
+        "A1"
+      ],
+      "localHours": 2
+    },
+    {
+      "id": "X05",
+      "title": "동일 루트의 native 촬영 형식 비교",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [],
+      "sources": [
+        "FIELD"
+      ],
+      "arms": [
+        "A0",
+        "D1",
+        "E0"
+      ],
+      "localHours": 3
+    },
+    {
+      "id": "X06",
+      "title": "복원 모델·에이전트·편집 메시 비교",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [
+        "X02",
+        "X03",
+        "X04",
+        "X05"
+      ],
+      "sources": [
+        "REAL"
+      ],
+      "arms": [
+        "A0",
+        "A1",
+        "A2",
+        "B",
+        "C",
+        "D0",
+        "D1",
+        "E0",
+        "E1"
+      ],
+      "localHours": 3
+    },
+    {
+      "id": "X07",
+      "title": "동일 후보의 중간/최종 결합과 선택적 실행",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [
+        "X02",
+        "X05",
+        "X06"
+      ],
+      "sources": [
+        "REAL"
+      ],
+      "arms": [
+        "A0",
+        "E0",
+        "F0",
+        "F1",
+        "F2",
+        "F3",
+        "FINALISTS"
+      ],
+      "localHours": 2
+    },
+    {
+      "id": "X08",
+      "title": "Gaussian 직접 생성·seed·짧은 최적화",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [
+        "X02",
+        "X04",
+        "X05"
+      ],
+      "sources": [
+        "REAL"
+      ],
+      "arms": [
+        "D1",
+        "GL",
+        "GP",
+        "GV",
+        "GR",
+        "GS",
+        "GW"
+      ],
+      "localHours": 3
+    },
+    {
+      "id": "X09",
+      "title": "혼합 촬영·다중 세션과 원근거리 정합·후보 선발",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08"
+      ],
+      "sources": [
+        "FIELD",
+        "REAL",
+        "MAP"
+      ],
+      "arms": [
+        "FINALISTS"
+      ],
+      "localHours": 4.5
+    },
+    {
+      "id": "X10",
+      "title": "50~100m 타일·장거리 일반화",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [
+        "X02",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08",
+        "X09"
+      ],
+      "sources": [
+        "SEINE",
+        "FIELD"
+      ],
+      "arms": [
+        "FINALISTS",
+        "D1"
+      ],
+      "localHours": 3
+    },
+    {
+      "id": "X11",
+      "title": "256m warm 전체 확대와 봉인 평가",
+      "requiresPass": [
+        "X01"
+      ],
+      "afterTerminal": [
+        "X02",
+        "X10"
+      ],
+      "sources": [
+        "SEINE"
+      ],
+      "arms": [
+        "FINALISTS",
+        "D1"
+      ],
+      "localHours": 4
+    },
+    {
+      "id": "X12",
+      "title": "판정·비용·권리·차기 실행 묶음",
+      "requiresPass": [
+        "X00"
+      ],
+      "afterTerminal": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08",
+        "X09",
+        "X10",
+        "X11"
+      ],
+      "sources": [
+        "ALL"
+      ],
+      "arms": [
+        "REPORT"
+      ],
+      "localHours": 0.5
+    }
+  ],
+  "status": {
+    "nonterminal": [
+      "PENDING",
+      "RUNNING"
+    ],
+    "terminal": [
+      "PASS",
+      "FAIL",
+      "BLOCKED",
+      "SKIPPED_GATE",
+      "OVER_BUDGET",
+      "INVALIDATED"
+    ]
+  },
+  "decisionLabels": [
+    "SUPPORTED",
+    "PROVISIONAL",
+    "TIED",
+    "INSUFFICIENT",
+    "REJECTED"
+  ],
+  "budget": {
+    "paidExternalUSD": 0,
+    "activeDeviceHoursInitialMax": 32,
+    "localConcurrentHeavyJobs": 1,
+    "maxExternalDownloadGiB": 12,
+    "maxNewScratchGiB": 48,
+    "maxRetryRecoverable": 1,
+    "largeNewTraining": false,
+    "fullRouteNewGSTraining": false,
+    "devFinalistsPerProduct": 2,
+    "seed": 42,
+    "stochasticSeedRepeats": [
+      42,
+      43,
+      44
+    ]
+  },
+  "thresholds": {
+    "screen": {
+      "registeredFractionMin": 0.9,
+      "medianReprojectionPxAt768Max": 1.5,
+      "p95ReprojectionPxAt768Max": 3,
+      "trainCentersMin": 3,
+      "devCentersMin": 1,
+      "testCentersMin": 2,
+      "objectTriangulationAngleMinDeg": 2
+    },
+    "appearance": {
+      "roiPsnrDeltaMinDb": -0.5,
+      "lpipsDeltaMax": 0.02,
+      "silhouetteIouDeltaMin": -0.02,
+      "extraFalseFilledGapsMax": 0
+    },
+    "editable": {
+      "coverageMin": 0.7,
+      "objectIouMin": 0.8,
+      "thinBoundaryF1Min": 0.75,
+      "instancePrecisionRecallMin": 0.9,
+      "forbiddenIntersectionsMax": 0
+    },
+    "collision": {
+      "scaleRelativeErrorMax": 0.02,
+      "facadeP95MetersMax": 0.05,
+      "baseErrorMetersMax": 0.1,
+      "falseBlockedKnownOpenMax": 0,
+      "missKnownOccupiedMax": 0,
+      "facadeF1At5cmMin": 0.8,
+      "orientationNormalMedianDegMax": 15
+    },
+    "tile": {
+      "p95MetersMax": 0.03,
+      "p95MedianStepRatioMax": 0.02,
+      "normalP95DegreesMax": 10,
+      "duplicateOwnersMax": 0
+    },
+    "promotion": {
+      "coverageGainMinPercentagePoints": 5,
+      "manualMinutesReductionMinFraction": 0.25,
+      "totalTimeReductionMinFraction": 0.25,
+      "commonErrorRatioMax": 1.05
+    },
+    "decision": {
+      "nativePairedIndependentRoutesMin": 3,
+      "bootstrapReps": 2000,
+      "confidenceLevel": 0.95,
+      "supportedIndependentPairedBlocksMin": 6,
+      "supportedDistinctSitesMin": 3
+    },
+    "seineEgoMask": {
+      "ghostAreaRelativeReductionMin": 0.5,
+      "observedRoadRecallDeltaMin": -0.02,
+      "markingCurbBoundaryF1DeltaMin": -0.02,
+      "unknownAsMeasuredColliderMax": 0
+    }
+  },
+  "policy": {
+    "historyMeaning": "본 캠페인의 신규 실측과 과거 실측을 따로 집계",
+    "inputInfoBands": [
+      "rgb_only",
+      "posed_rgb",
+      "observed_geometry",
+      "warm_exposed"
+    ],
+    "splitRoles": [
+      "train",
+      "dev",
+      "sealed_test"
+    ],
+    "mustReport": [
+      "sourceKind",
+      "inputProfile",
+      "product",
+      "arm",
+      "caseId",
+      "pairedBlock",
+      "captureEpoch",
+      "splitHash",
+      "budgetMode",
+      "exposure",
+      "rights",
+      "evidenceTier",
+      "nEligible",
+      "nValid",
+      "activeDeviceSec",
+      "humanActiveSec",
+      "wallSec",
+      "status",
+      "reason",
+      "artifactHashes"
+    ],
+    "sourceLabels": [
+      "measured",
+      "historical",
+      "estimate",
+      "synthetic"
+    ],
+    "multiSession": {
+      "spec": "03-MULTI-SESSION.md",
+      "cells": [
+        "X09-09",
+        "X09-10",
+        "X09-11",
+        "X09-12",
+        "X09-13",
+        "X09-14",
+        "X09-15",
+        "X09-16",
+        "X09-17"
+      ],
+      "alignmentStatus": [
+        "visual_registered",
+        "geo_placed",
+        "bearing_only",
+        "disconnected"
+      ],
+      "pathStatus": [
+        "observed_path",
+        "gap"
+      ],
+      "unchangedGeometryFalseMergeMax": 0,
+      "falseVisualAcceptanceOnNegativeMax": 0
+    },
+    "atlasAcceptance": {
+      "phase": "X12",
+      "existingReport": "final-report.md",
+      "comparison": "A vs A+B; identify source independence and held-out region",
+      "fields": [
+        "placeId",
+        "revisionId",
+        "request",
+        "sourceIds",
+        "contributionDelta",
+        "operatorMinutes",
+        "rightsBasis",
+        "exportStatus",
+        "missingEvidence"
+      ],
+      "spec": "02-DECISION-RULES.md"
+    },
+    "phaseCoreGates": {
+      "X01": [
+        "X01-01"
+      ]
+    },
+    "primaryIntake": "raw-first",
+    "localOnly": {
+      "source": "IKSEON_LOCAL",
+      "propagateToAllDescendants": true,
+      "externalTransmission": false,
+      "serving": false,
+      "productionWarmStart": false,
+      "productionSource": "independent_rights_cleared_capture",
+      "sourceSpec": "reference/05a-ikseon-local-pilot.md"
+    },
+    "atlasComparisons": {
+      "cells": [
+        "X09-18",
+        "X09-19",
+        "X09-20",
+        "X09-21",
+        "X09-22",
+        "X09-23"
+      ],
+      "spec": "ATLAS-FEASIBILITY.md",
+      "doubleContourP95At768PxMax": 3,
+      "duplicateOwnersMax": 0
+    },
+    "bootstrapSpec": "SETUP-AND-FIRST-MESH.md",
+    "executionSpec": "IMPLEMENTATION-QUEUE.md",
+    "entry": "README.md"
+  },
+  "trialCount": 89
+}
