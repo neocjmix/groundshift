@@ -3665,3 +3665,12 @@ Four report/timeline files change; 1,525 composed files retain all prior phases,
 composition PASS in9.296587s; anonymous archive size/hash PASS. Unchanged
 runtime/publisher reuse the checked build. Provider, public hashes and live
 browser verification remain pending dispatch.
+
+
+Partial-camera verification completed: deployment
+`ca6169ee-2482-4385-aef7-085c4ff0da8d` SUCCESS at
+`2026-12-06T04:50:35.901Z`, exact `1f883a9d2a4175ea383cc7c603edf43b3ceb7d5c`.
+All four public files match package bytes/SHA; live Chrome AX/screenshot report
+inspection PASS with the partial calculation and B failure/NOT RUN distinction.
+All five report phases remain accessible. No Gaussian rendering or physical
+mobile device validation is included in this static report check.
