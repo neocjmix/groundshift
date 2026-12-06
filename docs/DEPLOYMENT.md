@@ -3504,3 +3504,39 @@ inspected by the assigned browser agent, browser exited. Artifacts:
 `stopped-overview.png`, `stopped-stage.png`, `actual-009-preview-link.png`.
 These checks update private receipts and this document only; no new asset
 release/deployment or continuation process is started.
+
+
+## New Stump benchmark protocol — 2026-12-06
+
+The user authorized a new public success-scene diagnostic, first with supplied
+poses and sparse initialization and then with self-estimated poses/points on the
+same prepared images. The selected scene is Nerfstudio Stump from the pinned
+NerfBaselines distribution under its Apache-2.0 dataset license. This is a new
+scene comparison, not a repeat of the closed nine-panorama campaign or Seine
+expansion, and not an exact reproduction of the paper's renderer or hardware.
+
+The initial report records source acquisition RUNNING; shared input preparation,
+A/B Metal training, actual browser rendering and quality evaluation NOT RUN.
+It fixes images_2 source views, common undistorted PINHOLE input up to 1024px,
+8,000 steps, 800k ceiling, SH1 and seed42. Every eighth sorted image starting at
+index0 is appearance-withheld, including seed colors; images may still contribute
+to SfM poses, so independent geometry acceptance is not claimed. B changes both
+camera estimation and sparse initialization. Whole PLY evaluation avoids LoD
+confounding. NVIDIA/official-engine comparisons remain NOT RUN.
+
+Release `viewer-benchmark-protocol-20261206`, archive
+`groundshift-benchmark-protocol-20261206.tar.gz`: 15,238 bytes, SHA-256
+`41eabcf53d3ded1264e6d6fdee5f8294cac3cd3ff2096cabcb4264c24ca4a832`.
+Exactly five files change: self-contained report HTML, summary, immutable phase
+JSON, an explicitly labeled neutral status SVG and the lab timeline. All 73 prior
+lab records and 40 scenes remain. No source images, raw logs, local paths or
+weights are included; all existing runtime, world and stopped Seine bytes are
+identical to the verified live base.
+
+Fresh TypeScript/Vite production build PASS; the report-only package reuses the
+live runtime byte-for-byte. Complete base/target/archive/composed checks PASS in
+5.265134s, retaining 1,521 composed public files. Anonymous archive size/SHA
+readback PASS. The incremental package follows all earlier rollback packages.
+Provider deployment status, changed public file hashes and actual report-browser
+inspection are NOT RUN until dispatch. Private publication evidence:
+`data/jobs/benchmark-success-20261206/publications/protocol-started/deployment/`.

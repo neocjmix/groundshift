@@ -1244,6 +1244,10 @@
     "experiments/tourist-streaming/seine-snapshot-008.png",
     "experiments/tourist-streaming/seine-snapshot-008-preview.json",
     "experiments/tourist-streaming/seine-snapshot-009.png",
-    "experiments/tourist-streaming/seine-snapshot-009-preview.json"
+    "experiments/tourist-streaming/seine-snapshot-009-preview.json",
+    "experiments/benchmark-diagnostic/index.html",
+    "experiments/benchmark-diagnostic/summary.json",
+    "experiments/benchmark-diagnostic/status.svg",
+    "experiments/benchmark-diagnostic/phases/protocol-started.json"
   ]
 }
