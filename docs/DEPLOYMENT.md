@@ -3554,3 +3554,28 @@ No mobile/physical-device check was performed. Private `dispatch.json`,
 `public-hashes.json` and `browser-verification.json` retain the verification
 scope. The source-acquisition status shown is the timestamped protocol-start
 record; subsequent acquisition or execution outcomes need a separate update.
+
+
+### Stump acquisition confirmation — 2026-12-06
+
+Publish the next small result immediately while native preparation continues.
+The selected 173 ZIP members (168 source RGB views and camera/SfM metadata)
+total 124,015,305 bytes, with exact Content-Range, CRC32, size and local member
+SHA256 checks PASS. This is not a verified hash of the whole 627,479,220-byte
+archive. The first failed network/range acquisition remains recorded. At the
+report timestamp common preparation is RUNNING and A/B native execution,
+rendering and quality remain NOT RUN. A linked LingBot V1 MLX source audit is
+included as a candidate only: pinned code/model-card Apache-2.0 evidence,
+unconfirmed app-wrapper license, and M2 inference NOT RUN.
+
+Release `viewer-benchmark-acquisition-20261206`, archive
+`groundshift-benchmark-acquisition-20261206.tar.gz`: 15,827 bytes, SHA-256
+`556aaeffc71ec3a06280a263bc058db9b680e67ed2b00b3dc962ad467ffbfc84`.
+Four report/timeline files change; prior protocol phase, all 73 other lab
+observations, 40 scenes and every previous public file remain. Full composed
+package is 1,522 files; explicit contents/integrity and archive readback PASS
+(8.323259 seconds). Fresh TypeScript/Vite build PASS; deployed runtime bytes
+remain unchanged. New native-world publication support is prepared in the
+report script but no world is published or claimed by this phase. Provider,
+public-file hashes and actual public-browser checks remain NOT RUN until
+verified. Private receipts are in the acquisition-confirmed publication folder.
