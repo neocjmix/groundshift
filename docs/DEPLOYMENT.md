@@ -3727,3 +3727,36 @@ observations. Explicit package/integrity/composition PASS in10.125354s and
 anonymous archive readback PASS. Unchanged runtime/report generator retain the
 previous build/execution checks. No checkpoint, raw logs or source corpus is
 public. Provider/file hash/browser checks pending dispatch.
+
+
+MLX-preparation deployment `95c8ca59-5bda-4a32-8923-fe2b24836b62` SUCCESS
+at `2026-12-06T05:03:36.633Z`, exact commit
+`c40f71e5c83fa4ab32940f639746c30c8c9b3952`. All five public size/SHA checks
+PASS after an initial HTTP read timeout and bounded read-only retry; actual
+Chrome AX and stage-table screenshot show source/environment PASS, checkpoint
+RUNNING/integrity NOT RUN, native inference NOT RUN and recovered setup FAIL
+distinctly. No native or new3D success is implied.
+
+
+### Stump actual Metal export A — 2026-12-06
+
+Native A training completed at2026-12-06T05:06:28.831362Z with147training/0eval,
+8,000steps/SH1/seed42 on Apple M2 Metal. Actual wholePLY:396,971Gaussians,
+36,521,984bytes, SHA256
+`fc79d02c9b8737ddb9a84a349d9708a0df025fe04398b8f14c88f8e98857d686`.
+Native elapsed1,507.943773s includes concurrent BCPUwork; process maxRSS
+488,161,280bytes/peakfootprint1,757,545,744bytes are not whole unifiedGPU memory.
+Native job/artifact/header/hash plus actual manifest/catalog parser checks PASS.
+New scene `benchmark-stump-a` keeps native transforms/cameras, wholePLY, source
+license and a neutral NOTRUN preview. Scene catalog41/lab75; BFAIL remains.
+Public3D and quality are NOTRUN in this immediate export-phase package; actual
+local renders and metrics are separate subsequent evidence.
+
+Release `viewer-benchmark-a-export-20261206`, archive
+`groundshift-benchmark-a-export-20261206.tar.gz`:35,200,437bytes, SHA256
+`f43268d99c915e9ad69d3a7731f4165863a594901f54121ef32c1fbbb99a7bcb`.
+11changed files,1,536composed files preserve every prior observation. Explicit
+contents and full package/archive/composition integrity PASS in6.667728s;
+anonymous archive readback PASS. No rawsource corpus/logs/weights included.
+Viewer runtime remains byte-identical to the checked build. Provider/public
+hashes/actual public3D checks are pending dispatch and the reserved GPU slot.

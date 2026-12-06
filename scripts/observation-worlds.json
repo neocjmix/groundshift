@@ -325,6 +325,15 @@
         "SOURCE_LICENSE",
         "coverage.json"
       ]
+    },
+    {
+      "id": "benchmark-stump-a",
+      "source": "data/jobs/benchmark-success-20261206/public-worlds/benchmark-stump-a/world",
+      "asset": "scene.ply",
+      "format": "ply",
+      "credits": [
+        "SOURCE_LICENSE"
+      ]
     }
   ],
   "files": [
@@ -1256,6 +1265,8 @@
     "experiments/benchmark-diagnostic/figures/camera-agreement-plot-0.png",
     "experiments/benchmark-diagnostic/phases/camera-agreement-plot.json",
     "experiments/benchmark-diagnostic/figures/mlx-runtime-prepared-0.png",
-    "experiments/benchmark-diagnostic/phases/mlx-runtime-prepared.json"
+    "experiments/benchmark-diagnostic/phases/mlx-runtime-prepared.json",
+    "experiments/benchmark-diagnostic/figures/a-exported-0.png",
+    "experiments/benchmark-diagnostic/phases/a-exported.json"
   ]
 }
