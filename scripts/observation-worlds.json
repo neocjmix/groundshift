@@ -1320,6 +1320,8 @@
     "experiments/benchmark-diagnostic/measurements/final-a-mlx-interrupted-1.json",
     "experiments/benchmark-diagnostic/measurements/final-a-mlx-interrupted-2.json",
     "experiments/benchmark-diagnostic/measurements/final-a-mlx-interrupted-3.json",
-    "experiments/benchmark-diagnostic/phases/final-a-mlx-interrupted.json"
+    "experiments/benchmark-diagnostic/phases/final-a-mlx-interrupted.json",
+    "experiments/benchmark-diagnostic/phases/public-verified.json",
+    "experiments/benchmark-diagnostic/measurements/public-verification.json"
   ]
 }

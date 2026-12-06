@@ -3805,3 +3805,25 @@ packaging was not reused; this overlay was reconstructed from verified native
 A base. Unpublished wording was corrected before release. Weights, raw OS
 diagnostics, private paths, logs and original image corpus remain local.
 Provider and final public-file/report checks pending dispatch.
+
+
+Combined outcome deployment `79e6e25c-a50a-4124-af54-cfab4dcd18c1` SUCCESS
+at `2026-12-06T05:34:39.788Z`, exact commit
+`24989868ef0b2d058579a9bd49504e7e91b042b7`. All59changed public files plus
+unchanged wholePLY (60checks) match size/SHA. Actual headed Chrome report
+shows A metrics/NOT ACCEPTED, BFAIL and MLX strictPASS/interruptedFAIL with
+0pose/depth; screenshots confirm labeled photograph/generated comparisons.
+A fresh public scene tab also renders the correct default Orbit after load
+without selecting Camera path. The initial black capture was not reproduced;
+no viewer change is justified by that transient observation. Both3D tabs were
+closed; GPU released. No physical-iPhone/free-flight-quality acceptance.
+
+The small follow-up `viewer-benchmark-verified-20261206` records those actual
+checks in current report, catalog and world metadata while preserving all
+phase snapshots and reusing comparison assets. Archive
+`groundshift-benchmark-verified-20261206.tar.gz`:44,650bytes, SHA256
+`edf7b74edb4e245c4776b40d4ac9f1cc49a74044d38218af7eecfaf508bd25b0`.
+7changed/1,591composed files; package/integrity/composition PASS. Native world
+binary and viewer runtime unchanged. The model-card license label now
+accurately states loading PASS/inference interrupted instead of the earlier
+NOTRUN state. New deployment verification pending dispatch.
