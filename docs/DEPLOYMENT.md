@@ -3579,3 +3579,33 @@ remain unchanged. New native-world publication support is prepared in the
 report script but no world is published or claimed by this phase. Provider,
 public-file hashes and actual public-browser checks remain NOT RUN until
 verified. Private receipts are in the acquisition-confirmed publication folder.
+
+
+Acquisition phase verification completed: deployment
+`13aaf055-6daa-4e0c-b780-40fbe6bdd10e` SUCCESS at
+`2026-12-06T04:42:31.272Z`, exact commit
+`383b2a1deadfee16f71f2af9e648f8b7d64bb9c1`. Four public file hashes and
+live Chrome AX/screenshot inspection PASS. Static report verification only;
+no new Gaussian rendering claimed.
+
+### Stump native training started — 2026-12-06
+
+Publish completed common preparation and actual A Metal/B CPU progress before
+any native export. The fixed dataset now has 168 common 1024x681 PINHOLE images,
+147 training and 21 appearance-held; A initialization contains 69,785 points,
+with held RGB/upstream point RGB excluded. A actual Metal execution began
+`2026-12-06T04:41:20.932847Z`; B CPU camera/SfM estimation runs separately.
+Both native completion/export and all render/quality evaluation remain NOT RUN.
+The first duplicate-track preparation FAIL is retained, with the mechanical
+within-image color averaging/distinct-training-view count repair stated.
+Before looking at outputs, representative held indices 0/10/20 were selected.
+
+Release `viewer-benchmark-training-started-20261206`, archive
+`groundshift-benchmark-training-started-20261206.tar.gz`: 16,546 bytes, SHA-256
+`e4e465bb824fe343ca0afeb4c3e2e09cbf97906a0ffaedc06d47ff5ae9123627`.
+Four report/timeline files change; all prior phases and 40 scenes/74 lab entries
+remain in the 1,523-file composed package. Explicit contents, complete
+base/target/archive/composition integrity PASS in 27.650448 seconds; anonymous
+archive readback PASS. The runtime and publisher code are unchanged since the
+last successful build. No source images/raw logs/weights are public. Provider,
+public file hashes and browser verification are pending dispatch.
