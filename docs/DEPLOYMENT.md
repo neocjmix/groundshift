@@ -3696,3 +3696,34 @@ The static report generator's figure path is syntax-checked and executed;
 application runtime remains byte-identical to the checked build. This diagram
 contains no source-image corpus, raw logs or weights. Provider/public-file/live
 browser checks are pending dispatch.
+
+
+Camera-plot deployment `5170b916-0d0b-435d-bc32-9048a94f5e1b` SUCCESS
+at `2026-12-06T04:59:37.564Z`, exact commit
+`1ff725bb6acee6093dab4948f2c3e6212dd557f5`. All five changed public files
+size/SHA match. Actual Chrome report AX plus scrolled screenshots confirm the
+PNG and its estimated-camera/NOT-RUN/source-license caption render correctly.
+This check loads no new 3D world and proves no native reconstruction quality.
+
+
+### Separate V1 MLX runtime preparation — 2026-12-06
+
+The user authorized one bounded20-frame V1 MLX inference candidate after A
+training/evaluation and the public3D check release the GPU. At the published
+snapshot, pinned Apache core source acquisition and isolated environment are
+PASS:19files/165,999bytes, each Git blob SHA1/size checked and localSHA256 list
+retained; MLX/MLX Metal0.31.2 and Torch2.15.0 installed. Initial environment
+creation/install failures are recorded with recovery; they are not model
+inference failures. Checkpoint download RUNNING, completed SHA verification and
+M2 inference NOT RUN. Configuration width518/FP16/20frames/context4 is declared,
+not a completed performance claim. App wrapper UI was not copied; weights remain
+local. Existing A/B stages and actual camera diagram are preserved separately.
+
+Release `viewer-benchmark-mlx-prepared-20261206`, archive
+`groundshift-benchmark-mlx-prepared-20261206.tar.gz`: 411,207 bytes, SHA-256
+`fb01a3bc5c884c5d521be7d2d797cc1daace1e3cd4974d395ec29180ec7c390c`.
+Five report/diagram files change;1,529 composed files preserve all previous
+observations. Explicit package/integrity/composition PASS in10.125354s and
+anonymous archive readback PASS. Unchanged runtime/report generator retain the
+previous build/execution checks. No checkpoint, raw logs or source corpus is
+public. Provider/file hash/browser checks pending dispatch.

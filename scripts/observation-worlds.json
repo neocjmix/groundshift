@@ -1254,6 +1254,8 @@
     "experiments/benchmark-diagnostic/phases/b-frontend-failed.json",
     "experiments/benchmark-diagnostic/phases/partial-camera-agreement.json",
     "experiments/benchmark-diagnostic/figures/camera-agreement-plot-0.png",
-    "experiments/benchmark-diagnostic/phases/camera-agreement-plot.json"
+    "experiments/benchmark-diagnostic/phases/camera-agreement-plot.json",
+    "experiments/benchmark-diagnostic/figures/mlx-runtime-prepared-0.png",
+    "experiments/benchmark-diagnostic/phases/mlx-runtime-prepared.json"
   ]
 }
