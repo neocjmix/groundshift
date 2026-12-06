@@ -3674,3 +3674,25 @@ All four public files match package bytes/SHA; live Chrome AX/screenshot report
 inspection PASS with the partial calculation and B failure/NOT RUN distinction.
 All five report phases remain accessible. No Gaussian rendering or physical
 mobile device validation is included in this static report check.
+
+
+### Stump estimated-camera diagram — 2026-12-06
+
+The next observation adds a CPU plot from actual camera estimates: provided168
+trajectory, aligned158 main component, last10 reference positions absent from
+that component, and per-frame center/orientation differences. It is labeled
+estimated/computed, arbitrary units, no geometry truth or reconstructed world.
+B full-registration FAIL and GS train/render NOT RUN remain. Source data are
+unchanged; the figure was visually inspected and captioned with attribution.
+PNG SHA256 `6694012df74aae9016d3888c0a08b52ba5ba43489db52d461a0863e1bd66794f`.
+
+Release `viewer-benchmark-camera-plot-20261206`, archive
+`groundshift-benchmark-camera-plot-20261206.tar.gz`: 410,407 bytes, SHA-256
+`771b0557b4f0a621b58c8a7287da2c3ba5d3e33e5bc910f643e55479777098ca`.
+Five selected files change, including the actual PNG; 1,527 composed files
+retain all previous reports/worlds and rollback artifacts. Package integrity
+and archive composition PASS in8.364990s; anonymous archive readback PASS.
+The static report generator's figure path is syntax-checked and executed;
+application runtime remains byte-identical to the checked build. This diagram
+contains no source-image corpus, raw logs or weights. Provider/public-file/live
+browser checks are pending dispatch.
