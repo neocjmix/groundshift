@@ -3540,3 +3540,17 @@ readback PASS. The incremental package follows all earlier rollback packages.
 Provider deployment status, changed public file hashes and actual report-browser
 inspection are NOT RUN until dispatch. Private publication evidence:
 `data/jobs/benchmark-success-20261206/publications/protocol-started/deployment/`.
+
+Dispatch and public verification completed: Railway deployment
+`c8fd6ecf-e27e-4069-9000-fb191023f236` reached SUCCESS at
+`2026-12-06T04:34:56.386Z` on exact commit
+`0c301f2daff522e49a541423ed3a4e121bdda615`. All five changed public files
+match the packaged size and SHA-256. Live Chrome accessibility/screenshot
+inspection PASS: the protocol report visibly labels native stages NOT RUN,
+and the lab lists 74 entries, with the neutral status card leading to the report
+and the stopped Seine result retained beside it. This validates the static
+observation page, not any new Gaussian rendering or reconstruction quality.
+No mobile/physical-device check was performed. Private `dispatch.json`,
+`public-hashes.json` and `browser-verification.json` retain the verification
+scope. The source-acquisition status shown is the timestamped protocol-start
+record; subsequent acquisition or execution outcomes need a separate update.
