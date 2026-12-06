@@ -1250,6 +1250,7 @@
     "experiments/benchmark-diagnostic/status.svg",
     "experiments/benchmark-diagnostic/phases/protocol-started.json",
     "experiments/benchmark-diagnostic/phases/acquisition-confirmed.json",
-    "experiments/benchmark-diagnostic/phases/training-started.json"
+    "experiments/benchmark-diagnostic/phases/training-started.json",
+    "experiments/benchmark-diagnostic/phases/b-frontend-failed.json"
   ]
 }

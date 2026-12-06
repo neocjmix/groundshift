@@ -3609,3 +3609,32 @@ base/target/archive/composition integrity PASS in 27.650448 seconds; anonymous
 archive readback PASS. The runtime and publisher code are unchanged since the
 last successful build. No source images/raw logs/weights are public. Provider,
 public file hashes and browser verification are pending dispatch.
+
+
+Training-started verification: deployment
+`35bc8196-a792-475e-93f7-91b071eeda58` SUCCESS at
+`2026-12-06T04:45:51.564Z` on exact `d3f7f0e13df0d1d743e052ef0c31667329875dd9`.
+All four public changed files hash-match and actual Chrome report
+AX/screenshot inspection PASS, including RUNNING/NOT RUN and previous-phase
+links. This is static report verification only.
+
+### Stump independent frontend failure — 2026-12-06
+
+CPU extraction/matching/mapping execute PASS, but output has separate 158-image
+and 10-image components. Selected main coverage 158/168 (94.05%), 54,422 points,
+mean reprojection 0.356760253px. Frames159-168 include nine training and one held
+image outside the main component, so the fixed same-147-training-images
+comparison cannot be trained: B GS NOT RUN; complete single-component recovery
+FAIL. No silent subset, fabricated component alignment, pose substitution or
+parameter retry. CPU elapsed270.128070s/RSS937,213,952B include concurrent A
+Metal training. This particular fixed frontend failure does not prove all pose
+models fail or attribute the outcome to hardware. A remains RUNNING; no new
+render/quality result exists at this phase's recorded time.
+
+Release `viewer-benchmark-b-failed-20261206`, archive
+`groundshift-benchmark-b-failed-20261206.tar.gz`: 17,113 bytes, SHA-256
+`fd73e3167e9b0dc115b4e00f429b688577a8b1145211e541912c909aabdaa198`.
+Four report/timeline changes; 1,524 composed files retain all prior phases and
+observations. Explicit package and archive/composition checks PASS in
+15.175208s; anonymous archive size/hash PASS. Runtime/publisher remain the
+same as the checked build. Provider/public-file/browser checks pending dispatch.

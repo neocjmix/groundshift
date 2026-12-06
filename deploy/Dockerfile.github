@@ -449,6 +449,12 @@ RUN wget -q -O /tmp/benchmark_training_started_20261206.tar.gz https://github.co
  && mkdir /out \
  && tar -xzf /tmp/benchmark_training_started_20261206.tar.gz -C /out
 
+FROM caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5 AS benchmark_b_failed_20261206
+RUN wget -q -O /tmp/benchmark_b_failed_20261206.tar.gz https://github.com/neocjmix/groundshift/releases/download/viewer-benchmark-b-failed-20261206/groundshift-benchmark-b-failed-20261206.tar.gz \
+ && echo 'fd73e3167e9b0dc115b4e00f429b688577a8b1145211e541912c909aabdaa198  /tmp/benchmark_b_failed_20261206.tar.gz' | sha256sum -c - \
+ && mkdir /out \
+ && tar -xzf /tmp/benchmark_b_failed_20261206.tar.gz -C /out
+
 FROM caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=historical /out/www /srv
@@ -513,5 +519,6 @@ COPY --from=seine_closure_009 /out/www /srv
 COPY --from=benchmark_protocol_20261206 /out/www /srv
 COPY --from=benchmark_acquisition_20261206 /out/www /srv
 COPY --from=benchmark_training_started_20261206 /out/www /srv
+COPY --from=benchmark_b_failed_20261206 /out/www /srv
 EXPOSE 8080
 CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
