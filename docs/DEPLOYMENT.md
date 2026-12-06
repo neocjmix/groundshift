@@ -3760,3 +3760,48 @@ contents and full package/archive/composition integrity PASS in6.667728s;
 anonymous archive readback PASS. No rawsource corpus/logs/weights included.
 Viewer runtime remains byte-identical to the checked build. Provider/public
 hashes/actual public3D checks are pending dispatch and the reserved GPU slot.
+
+
+Native export deployment `e23da9d5-12a3-4182-9f4c-840c9680ac08` SUCCESS
+at `2026-12-06T05:12:11.623Z`, exact commit
+`29c873ae6cffda48a8476f67e72f4a23eaf49bfe`. All11 changed public files
+match size/SHA including the complete36,521,984-byte PLY. Actual headed Chrome
+public rendering was subsequently checked: Camera path recorded views1 and2
+render the stump, mannequin head, chairs and room; Next changes the view.
+Initial Orbit capture was black after the loading overlay disappeared; loading
+timing versus an entry-view defect remains under investigation. The3D tab was
+closed after this bounded check. This does not accept free-flight quality.
+
+### Stump evaluation and interrupted MLX outcome — 2026-12-06
+
+A whole-PLY Chrome rendering PASS for28 views. Held21 mean per-view
+PSNR20.4433866dB, pooled19.6517377dB, MAE19.8740827/255; sampledtrain7
+meanPSNR21.7745942dB, pooled21.5001832dB, MAE16.4600696/255. Quality remains
+NOT ACCEPTED. All21 licensed held comparison sheets distinguish provided
+photographs from generated reconstructions. Prespecified views0/10/20 and
+explicit worst-MAE view18 appear expanded;17 others remain accessible.
+Alpha threshold fraction is not geometric coverage. B remains registration
+FAIL and GS NOT RUN; no A/B quality comparison or paper-parity claim.
+
+The separate V1 MLX candidate has checkpoint SHA and strict1341/1341 FP16
+active-key loading PASS, no missing/unexpected keys,2,315,885,032 active-weight
+bytes on verified Apple M2/16GiB. The20-frame inference was interrupted by a
+host-wide watchdog kernel panic: watchdogd had no checkin for91seconds,
+compressor segment limit100%,18swapfiles/LOW swap and smallest observed disk
+free399MiB. No pose/depth output was saved. Inference FAIL/interrupted;
+geometry/GS NOT RUN. Exact operator, per-process contributions and peak
+inference memory were not measured; this is not solely attributed to the
+model. No retry. The initial4-frame scheduling parameter does not locate the
+interruption because per-frame progress was not persisted.
+
+Release `viewer-benchmark-final-20261206`, archive
+`groundshift-benchmark-final-20261206.tar.gz`:5,257,840bytes, SHA256
+`874d19caa0ee74249fd7a8c44e301ce2f6184e6951555b3c0e638abecefa7af8`.
+59changed files/1,589composed files retain every prior observation, all old
+worlds and the unchanged native A PLY. Explicit content/integrity/archive
+composition PASS; publisher syntax and actual generation PASS. No runtime
+application code changed. Failed interrupted local a-rendered-evaluated
+packaging was not reused; this overlay was reconstructed from verified native
+A base. Unpublished wording was corrected before release. Weights, raw OS
+diagnostics, private paths, logs and original image corpus remain local.
+Provider and final public-file/report checks pending dispatch.
