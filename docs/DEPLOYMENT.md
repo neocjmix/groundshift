@@ -3827,3 +3827,16 @@ phase snapshots and reusing comparison assets. Archive
 binary and viewer runtime unchanged. The model-card license label now
 accurately states loading PASS/inference interrupted instead of the earlier
 NOTRUN state. New deployment verification pending dispatch.
+
+
+Final verification deployment `cb0fc566-6bb8-4b54-8590-f09d3098a4dc` SUCCESS
+at `2026-12-06T05:38:34.962Z`, exact pinned commit
+`30b2051f1a2d470246d39d83b373114fea24d8b2`. Anonymous archive checksum
+PASS; all7changed files plus wholePLY (8checks) match public size/SHA.
+Actual Chrome reload shows `public-verified`, the separate public3D PASS
+row, A quality NOT ACCEPTED, B GS NOTRUN, and MLX strictPASS/inference
+interruptedFAIL/geometryNOTRUN. Final stage-table screenshot inspected;
+the earlier observed3D asset and runtime remain byte-identical. Static
+report tab retained as observation surface;3D tabs closed.41scenes/75lab
+entries and all previous phase records remain. No model retry or closed
+Seine/panorama automation restart occurred. Publication work complete.
