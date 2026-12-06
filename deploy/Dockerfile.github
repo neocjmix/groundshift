@@ -455,6 +455,12 @@ RUN wget -q -O /tmp/benchmark_b_failed_20261206.tar.gz https://github.com/neocjm
  && mkdir /out \
  && tar -xzf /tmp/benchmark_b_failed_20261206.tar.gz -C /out
 
+FROM caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5 AS benchmark_camera_agreement_20261206
+RUN wget -q -O /tmp/benchmark_camera_agreement_20261206.tar.gz https://github.com/neocjmix/groundshift/releases/download/viewer-benchmark-camera-agreement-20261206/groundshift-benchmark-camera-agreement-20261206.tar.gz \
+ && echo '847803d5caf33b9f2a88d64adfd4e97b79cd1a5eb93fe9814504edffb131243b  /tmp/benchmark_camera_agreement_20261206.tar.gz' | sha256sum -c - \
+ && mkdir /out \
+ && tar -xzf /tmp/benchmark_camera_agreement_20261206.tar.gz -C /out
+
 FROM caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=historical /out/www /srv
@@ -520,5 +526,6 @@ COPY --from=benchmark_protocol_20261206 /out/www /srv
 COPY --from=benchmark_acquisition_20261206 /out/www /srv
 COPY --from=benchmark_training_started_20261206 /out/www /srv
 COPY --from=benchmark_b_failed_20261206 /out/www /srv
+COPY --from=benchmark_camera_agreement_20261206 /out/www /srv
 EXPOSE 8080
 CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

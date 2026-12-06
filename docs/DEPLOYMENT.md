@@ -3638,3 +3638,30 @@ Four report/timeline changes; 1,524 composed files retain all prior phases and
 observations. Explicit package and archive/composition checks PASS in
 15.175208s; anonymous archive size/hash PASS. Runtime/publisher remain the
 same as the checked build. Provider/public-file/browser checks pending dispatch.
+
+
+B-failure report verification: deployment
+`e69c01d3-ef0e-41a1-bb0a-ff3934665f72` SUCCESS at
+`2026-12-06T04:48:34.997Z`, exact `33011ca03c9fddd440bbec0ed8527410590417bc`.
+All four public hashes and actual Chrome static report AX/screenshot inspection
+PASS, with frontend FAIL and B training NOT RUN visible.
+
+### Stump partial camera agreement — 2026-12-06
+
+A separate computation on the actual 158-image component fits only 138 common
+training camera centers, then compares 20 common held cameras. Held center RMSE
+is 0.0742259% of the reference common-training-center diameter, or 0.8950401%
+of the median consecutive baseline in that same common-training order.
+Orientation difference median0.0551818 degrees/max0.0811500 degrees. The
+reference is provided estimated poses, not measured geometry truth; units
+remain arbitrary. The full B registration failure and B train/render NOT RUN
+are unchanged. No missing cameras or reduced training run are created.
+
+Release `viewer-benchmark-camera-agreement-20261206`, archive
+`groundshift-benchmark-camera-agreement-20261206.tar.gz`: 17,674 bytes, SHA-256
+`847803d5caf33b9f2a88d64adfd4e97b79cd1a5eb93fe9814504edffb131243b`.
+Four report/timeline files change; 1,525 composed files retain all prior phases,
+73 other lab observations and 40 scenes. Explicit package integrity and
+composition PASS in9.296587s; anonymous archive size/hash PASS. Unchanged
+runtime/publisher reuse the checked build. Provider, public hashes and live
+browser verification remain pending dispatch.
